@@ -1,5 +1,6 @@
 package dev.scottiere.demo.Model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -23,6 +24,7 @@ public class ClienteModel {
     @Column(unique = true)
     private String email;
     @OneToMany(mappedBy = "cliente")
+    @JsonIgnore
     private List<CarroModel> carro;
 
 

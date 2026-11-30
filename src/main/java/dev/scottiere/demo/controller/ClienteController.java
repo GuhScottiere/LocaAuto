@@ -1,15 +1,39 @@
 package dev.scottiere.demo.controller;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import dev.scottiere.demo.Model.ClienteModel;
+import dev.scottiere.demo.service.ClienteService;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
-@RequestMapping
+@RequestMapping("/clientes")
 public class ClienteController {
+
+
+    private ClienteService clienteService;
+
+    public ClienteController(ClienteService clienteService) {
+        this.clienteService = clienteService;
+    }
 
     @GetMapping("/boasVindas")
     public String boasVindas(){
         return "Boas Vindas";
     }
+
+
+    @GetMapping("/listar")
+    public List<ClienteModel> listarCliente(){
+        return clienteService.listarClientes();
+    }
+
+    @GetMapping("/listar/{id}")
+    public ClienteModel listarClientePorId(@PathVariable Long id){
+       return clienteService.listarClientePorID(id);
+    }
+
+
+
+
 }
