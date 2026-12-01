@@ -34,6 +34,12 @@ public class ClienteController {
     }
 
 
+    @PostMapping("criar")
+    public ClienteModel criarCliente(@RequestBody  ClienteModel clienteModel){
+         return clienteService.criarCliente(clienteModel);
+    }
+
+
 
 
 }

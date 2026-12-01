@@ -27,4 +27,9 @@ public class ClienteService {
     }
 
 
+    public ClienteModel criarCliente(ClienteModel clienteModel){
+        return  clienteRepository.save(clienteModel);
+    }
+
+
 }
