@@ -31,5 +31,9 @@ public class ClienteService {
         return  clienteRepository.save(clienteModel);
     }
 
+    public void deletarCLientePorId(Long id){
+        clienteRepository.deleteById(id);
+    }
+
 
 }

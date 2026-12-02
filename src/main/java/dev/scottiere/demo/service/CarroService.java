@@ -5,6 +5,7 @@ import dev.scottiere.demo.repository.CarroRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CarroService {
@@ -19,5 +20,19 @@ public class CarroService {
     public List<CarroModel> listarCarro(){
         return carroRepository.findAll();
     }
+
+    public CarroModel listarCarroPorId(Long id){
+        Optional<CarroModel> carroPorId = carroRepository.findById(id);
+        return carroPorId.orElse(null);
+    }
+
+    public CarroModel criarCarro(CarroModel carroModel){
+        return carroRepository.save(carroModel);
+    }
+
+    public void deletarCarroPorId(Long id){
+        carroRepository.deleteById(id);
+    }
+
 
 }

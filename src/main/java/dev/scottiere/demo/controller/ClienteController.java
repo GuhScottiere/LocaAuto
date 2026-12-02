@@ -39,6 +39,11 @@ public class ClienteController {
          return clienteService.criarCliente(clienteModel);
     }
 
+    @DeleteMapping("deletar/{id}")
+    public void deletarClientePorId(@PathVariable Long id){
+        clienteService.deletarCLientePorId(id);
+    }
+
 
 
 
