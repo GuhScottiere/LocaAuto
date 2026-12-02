@@ -45,6 +45,12 @@ public class ClienteController {
     }
 
 
+    @PutMapping("/alterar/{id}")
+    public ClienteModel autaliazarClientePorId(@PathVariable Long id, @RequestBody ClienteModel clienteAtualizado){
+           return clienteService.atualizarCliente(id,clienteAtualizado);
+    }
+
+
 
 
 }
