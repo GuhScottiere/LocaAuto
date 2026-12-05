@@ -1,5 +1,6 @@
 package dev.scottiere.demo.controller;
 
+import dev.scottiere.demo.DTO.ClienteDTO;
 import dev.scottiere.demo.Model.ClienteModel;
 import dev.scottiere.demo.service.ClienteService;
 import org.springframework.web.bind.annotation.*;
@@ -35,8 +36,8 @@ public class ClienteController {
 
 
     @PostMapping("criar")
-    public ClienteModel criarCliente(@RequestBody  ClienteModel clienteModel){
-         return clienteService.criarCliente(clienteModel);
+    public ClienteDTO criarCliente(@RequestBody ClienteDTO clienteDTO){
+         return clienteService.criarCliente(clienteDTO);
     }
 
     @DeleteMapping("deletar/{id}")

@@ -1,6 +1,7 @@
 package dev.scottiere.demo.controller;
 
 import dev.scottiere.demo.Model.CarroModel;
+import dev.scottiere.demo.mapper.CarroMapper;
 import dev.scottiere.demo.service.CarroService;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,9 +12,11 @@ import java.util.List;
 public class CarroController {
 
     private CarroService carroService;
+    private final CarroMapper carroMapper;
 
-    public CarroController(CarroService carroService) {
+    public CarroController(CarroService carroService, CarroMapper carroMapper) {
         this.carroService = carroService;
+        this.carroMapper = carroMapper;
     }
 
     @GetMapping("/listar")

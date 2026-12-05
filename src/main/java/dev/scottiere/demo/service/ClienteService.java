@@ -1,6 +1,8 @@
 package dev.scottiere.demo.service;
 
+import dev.scottiere.demo.DTO.ClienteDTO;
 import dev.scottiere.demo.Model.ClienteModel;
+import dev.scottiere.demo.mapper.ClienteMapper;
 import dev.scottiere.demo.repository.ClienteRepository;
 import org.springframework.stereotype.Service;
 
@@ -11,9 +13,11 @@ import java.util.Optional;
 public class ClienteService {
 
     private ClienteRepository clienteRepository;
+    private ClienteMapper clienteMapper;
 
-    public ClienteService(ClienteRepository clienteRepository) {
+    public ClienteService(ClienteRepository clienteRepository, ClienteMapper clienteMapper) {
         this.clienteRepository = clienteRepository;
+        this.clienteMapper = clienteMapper;
     }
 
     public List<ClienteModel> listarClientes(){
@@ -27,8 +31,10 @@ public class ClienteService {
     }
 
 
-    public ClienteModel criarCliente(ClienteModel clienteModel){
-        return  clienteRepository.save(clienteModel);
+    public ClienteDTO criarCliente(ClienteDTO clienteDTO){
+         ClienteModel cliente =  clienteMapper.map(clienteDTO);
+         cliente =  clienteRepository.save(cliente);
+         return clienteMapper.map(cliente);
     }
 
     public void deletarCLientePorId(Long id){
